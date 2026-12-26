@@ -17,6 +17,7 @@ public final class RealSystem: System {
     var powerSourceWatchers: [PowerSourceWatcher] = []
 
     public var now: Date { Date() }
+    public var calendar: Calendar { .current }
 
     public func readTimeMachineStatus() async -> TimeMachineStatus {
         guard let result = await Command.run("/usr/bin/tmutil", ["status", "-X"]), result.exitCode == 0 else {

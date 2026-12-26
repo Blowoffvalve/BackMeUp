@@ -180,6 +180,18 @@ struct AlertTests {
         ])
     }
 
+    /// The first skip is at Friday 00:20 UTC, which is Thursday 19:20 in New York.
+    @Test func theOverdueAlertNamesTheDayInTheMacsNewTimeZone() async {
+        let harness = await harnessWithDiskUnpluggedAfterFirstBackup()
+        harness.at(minutes: 2 * 24 * 60) { $0.calendar.timeZone = TimeZone(identifier: "America/New_York")! }
+
+        await harness.advance(minutes: 3 * 24 * 60)
+
+        #expect(harness.notifications.map(\.body) == [
+            "No backup for 3 days. The backup disk hasn't been connected since Thursday.",
+        ])
+    }
+
     @Test func theOverdueDaysCanBeChanged() async {
         let harness = await harnessWithDiskUnpluggedAfterFirstBackup()
         harness.changeSettings { $0.alerts.daysWithoutBackup = 2 }

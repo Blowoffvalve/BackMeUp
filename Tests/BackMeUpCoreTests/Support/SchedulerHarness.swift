@@ -19,15 +19,13 @@ final class SchedulerHarness {
     let system: FakeSystem
     private(set) var scheduler: Scheduler
     let startDate: Date
-    /// The scheduler's calendar: Gregorian in UTC unless a test needs a region or time zone.
-    let calendar: Calendar
     private var scripted: [(at: Date, change: (FakeSystem) -> Void)] = []
 
     init(startingAt start: Date = startDate, calendar: Calendar = utcCalendar) {
         startDate = start
-        self.calendar = calendar
         system = FakeSystem(now: start)
-        scheduler = Self.makeScheduler(system, calendar: calendar)
+        system.calendar = calendar
+        scheduler = Scheduler(system: system)
         watchChecklist()
     }
 
@@ -42,10 +40,6 @@ final class SchedulerHarness {
         var calendar = Calendar(identifier: .gregorian)
         calendar.timeZone = TimeZone(identifier: "UTC")!
         return calendar
-    }
-
-    private static func makeScheduler(_ system: FakeSystem, calendar: Calendar) -> Scheduler {
-        Scheduler(system: system, calendar: calendar)
     }
 
     var statusLine: String { scheduler.statusLine }
@@ -72,7 +66,7 @@ final class SchedulerHarness {
 
     /// Quits and relaunches the app: a new Scheduler over the same outside world and storage.
     func restart() async {
-        scheduler = Self.makeScheduler(system, calendar: calendar)
+        scheduler = Scheduler(system: system)
         watchChecklist()
         await start()
     }

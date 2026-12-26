@@ -11,6 +11,10 @@ public protocol System {
     /// The clock.
     var now: Date { get }
 
+    /// The user's calendar, in the Mac's current time zone. Read it each time it's needed and never
+    /// keep it: a kept calendar stays in the old zone when the Mac's time zone changes.
+    var calendar: Calendar { get }
+
     /// Whether Time Machine is backing up right now.
     func readTimeMachineStatus() async -> TimeMachineStatus
 

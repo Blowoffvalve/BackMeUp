@@ -10,7 +10,8 @@ public final class Scheduler {
 
     /// The outside world. After Uninstall… it drops every save, backup start and message.
     private let system: UninstallableSystem
-    private let calendar: Calendar
+    /// Read fresh each time, so dates follow the Mac when its time zone changes.
+    private var calendar: Calendar { system.calendar }
     private var ntfySender: NtfySender { NtfySender(system: system) }
 
     public private(set) var settings: BackupSettings
@@ -92,9 +93,8 @@ public final class Scheduler {
     /// Whether Time Machine's backup command is running for BackMeUp right now.
     private var backupCommandRunning = false
 
-    public init(system: any System, calendar: Calendar = .current) {
+    public init(system: any System) {
         self.system = UninstallableSystem(system)
-        self.calendar = calendar
         settings = system.loadSettings()?.validated ?? .standard
         history = system.loadHistory() ?? BackupHistory()
         networks = system.loadNetworks() ?? NetworkSettings()
