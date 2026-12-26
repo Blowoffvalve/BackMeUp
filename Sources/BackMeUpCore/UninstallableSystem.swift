@@ -23,6 +23,7 @@ final class UninstallableSystem: System {
     // MARK: Reads, deletions and links: always allowed
 
     var now: Date { base.now }
+    var calendar: Calendar { base.calendar }
     var powerSource: PowerSource { base.powerSource }
     var appVersion: String? { base.appVersion }
     var bootTime: Date? { base.bootTime }

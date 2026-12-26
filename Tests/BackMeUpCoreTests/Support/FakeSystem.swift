@@ -50,6 +50,8 @@ final class FakeSystem: System {
     }
 
     var now: Date
+    /// Change its time zone to move the Mac to another one while BackMeUp runs.
+    var calendar = SchedulerHarness.utcCalendar
     var timeMachineStatus: TimeMachineStatus = .idle
     var destinationInfo: DestinationInfo = .notSetUp
     /// Starts with Time Machine's automatic backups off, as the checklist asks.
